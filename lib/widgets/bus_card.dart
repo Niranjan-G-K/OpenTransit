@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/bus_model.dart';
-
+import '../routes/app_routes.dart';
 
 class BusCard extends StatelessWidget {
   final BusModel bus;
@@ -55,20 +55,16 @@ class BusCard extends StatelessWidget {
                     ),
                   ),
                 ),
-
                 Text(
                   bus.eta,
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-
                 IconButton(
                   onPressed: onFavoritePressed,
                   icon: Icon(
-                    isFavorite
-                        ? Icons.star
-                        : Icons.star_border,
+                    isFavorite ? Icons.star : Icons.star_border,
                     color: Colors.amber,
                   ),
                 ),
@@ -79,7 +75,9 @@ class BusCard extends StatelessWidget {
 
             Text(
               bus.destination,
-              style: const TextStyle(fontSize: 16),
+              style: const TextStyle(
+                fontSize: 16,
+              ),
             ),
 
             const SizedBox(height: 15),
@@ -105,11 +103,15 @@ class BusCard extends StatelessWidget {
             Align(
               alignment: Alignment.centerRight,
               child: ElevatedButton(
-  onPressed: () {
-    print("Button pressed");
-  },
-  child: const Text("View Details"),
-),
+                onPressed: () {
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.routeDetails,
+                    arguments: bus,
+                  );
+                },
+                child: const Text("View Details"),
+              ),
             ),
           ],
         ),
